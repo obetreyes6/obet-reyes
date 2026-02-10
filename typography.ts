@@ -29,49 +29,72 @@ export default {
       },
       DEFAULT: {
         css: {
-          '--tw-prose-body': theme('colors.zinc.600'),
-          '--tw-prose-headings': theme('colors.zinc.900'),
-          '--tw-prose-links': theme('colors.teal.500'),
-          '--tw-prose-links-hover': theme('colors.teal.600'),
-          '--tw-prose-underline': theme('colors.teal.500 / 0.2'),
-          '--tw-prose-underline-hover': theme('colors.teal.500'),
-          '--tw-prose-bold': theme('colors.zinc.900'),
-          '--tw-prose-counters': theme('colors.zinc.900'),
-          '--tw-prose-bullets': theme('colors.zinc.900'),
-          '--tw-prose-hr': theme('colors.zinc.100'),
-          '--tw-prose-quote-borders': theme('colors.zinc.200'),
-          '--tw-prose-captions': theme('colors.zinc.400'),
-          '--tw-prose-code': theme('colors.zinc.700'),
-          '--tw-prose-code-bg': theme('colors.zinc.300 / 0.2'),
-          '--tw-prose-pre-code': theme('colors.zinc.100'),
-          '--tw-prose-pre-bg': theme('colors.zinc.900'),
-          '--tw-prose-pre-border': 'transparent',
-          '--tw-prose-th-borders': theme('colors.zinc.200'),
-          '--tw-prose-td-borders': theme('colors.zinc.100'),
+          '--tw-prose-body':
+            'color-mix(in oklab, var(--color-foreground) 75%, transparent)',
+          '--tw-prose-headings': 'var(--color-primary)',
+          '--tw-prose-links': 'var(--color-accent)',
+          '--tw-prose-links-hover': 'var(--color-primary)',
+          '--tw-prose-underline':
+            'color-mix(in oklab, var(--color-accent) 30%, transparent)',
+          '--tw-prose-underline-hover': 'var(--color-primary)',
+          '--tw-prose-bold': 'var(--color-foreground)',
+          '--tw-prose-counters': 'var(--color-foreground)',
+          '--tw-prose-bullets': 'var(--color-foreground)',
+          '--tw-prose-hr':
+            'color-mix(in oklab, var(--color-border) 60%, transparent)',
+          '--tw-prose-quote-borders':
+            'color-mix(in oklab, var(--color-border) 70%, transparent)',
+          '--tw-prose-captions':
+            'color-mix(in oklab, var(--color-foreground) 65%, transparent)',
+          '--tw-prose-code': 'var(--color-foreground)',
+          '--tw-prose-code-bg':
+            'color-mix(in oklab, var(--color-surface) 70%, transparent)',
+          '--tw-prose-pre-code':
+            'color-mix(in oklab, var(--color-foreground) 85%, transparent)',
+          '--tw-prose-pre-bg':
+            'color-mix(in oklab, var(--color-surface) 80%, transparent)',
+          '--tw-prose-pre-border':
+            'color-mix(in oklab, var(--color-border) 60%, transparent)',
+          '--tw-prose-th-borders':
+            'color-mix(in oklab, var(--color-border) 70%, transparent)',
+          '--tw-prose-td-borders':
+            'color-mix(in oklab, var(--color-border) 50%, transparent)',
 
-          '--tw-prose-invert-body': theme('colors.zinc.400'),
-          '--tw-prose-invert-headings': theme('colors.zinc.200'),
-          '--tw-prose-invert-links': theme('colors.teal.400'),
-          '--tw-prose-invert-links-hover': theme('colors.teal.400'),
-          '--tw-prose-invert-underline': theme('colors.teal.400 / 0.3'),
-          '--tw-prose-invert-underline-hover': theme('colors.teal.400'),
-          '--tw-prose-invert-bold': theme('colors.zinc.200'),
-          '--tw-prose-invert-counters': theme('colors.zinc.200'),
-          '--tw-prose-invert-bullets': theme('colors.zinc.200'),
-          '--tw-prose-invert-hr': theme('colors.zinc.700 / 0.4'),
-          '--tw-prose-invert-quote-borders': theme('colors.zinc.500'),
-          '--tw-prose-invert-captions': theme('colors.zinc.500'),
-          '--tw-prose-invert-code': theme('colors.zinc.300'),
-          '--tw-prose-invert-code-bg': theme('colors.zinc.200 / 0.05'),
-          '--tw-prose-invert-pre-code': theme('colors.zinc.100'),
-          '--tw-prose-invert-pre-bg': 'rgb(0 0 0 / 0.4)',
-          '--tw-prose-invert-pre-border': theme('colors.zinc.200 / 0.1'),
-          '--tw-prose-invert-th-borders': theme('colors.zinc.700'),
-          '--tw-prose-invert-td-borders': theme('colors.zinc.800'),
+          '--tw-prose-invert-body':
+            'color-mix(in oklab, var(--color-foreground) 75%, transparent)',
+          '--tw-prose-invert-headings': 'var(--color-primary)',
+          '--tw-prose-invert-links': 'var(--color-accent)',
+          '--tw-prose-invert-links-hover': 'var(--color-primary)',
+          '--tw-prose-invert-underline':
+            'color-mix(in oklab, var(--color-accent) 30%, transparent)',
+          '--tw-prose-invert-underline-hover': 'var(--color-primary)',
+          '--tw-prose-invert-bold': 'var(--color-foreground)',
+          '--tw-prose-invert-counters': 'var(--color-foreground)',
+          '--tw-prose-invert-bullets': 'var(--color-foreground)',
+          '--tw-prose-invert-hr':
+            'color-mix(in oklab, var(--color-border) 60%, transparent)',
+          '--tw-prose-invert-quote-borders':
+            'color-mix(in oklab, var(--color-border) 70%, transparent)',
+          '--tw-prose-invert-captions':
+            'color-mix(in oklab, var(--color-foreground) 65%, transparent)',
+          '--tw-prose-invert-code': 'var(--color-foreground)',
+          '--tw-prose-invert-code-bg':
+            'color-mix(in oklab, var(--color-surface) 65%, transparent)',
+          '--tw-prose-invert-pre-code':
+            'color-mix(in oklab, var(--color-foreground) 85%, transparent)',
+          '--tw-prose-invert-pre-bg':
+            'color-mix(in oklab, var(--color-surface) 80%, transparent)',
+          '--tw-prose-invert-pre-border':
+            'color-mix(in oklab, var(--color-border) 60%, transparent)',
+          '--tw-prose-invert-th-borders':
+            'color-mix(in oklab, var(--color-border) 70%, transparent)',
+          '--tw-prose-invert-td-borders':
+            'color-mix(in oklab, var(--color-border) 50%, transparent)',
 
           // Base
           color: 'var(--tw-prose-body)',
-          lineHeight: theme('lineHeight.7'),
+          fontSize: theme('fontSize.lg')[0],
+          lineHeight: theme('lineHeight.8'),
           '> *': {
             marginTop: theme('spacing.10'),
             marginBottom: theme('spacing.10'),
@@ -87,14 +110,14 @@ export default {
             fontWeight: theme('fontWeight.semibold'),
           },
           h2: {
-            fontSize: theme('fontSize.xl')[0],
-            lineHeight: theme('lineHeight.7'),
+            fontSize: theme('fontSize.2xl')[0],
+            lineHeight: theme('lineHeight.8'),
             marginTop: theme('spacing.20'),
             marginBottom: theme('spacing.4'),
           },
           h3: {
-            fontSize: theme('fontSize.base')[0],
-            lineHeight: theme('lineHeight.7'),
+            fontSize: theme('fontSize.xl')[0],
+            lineHeight: theme('lineHeight.8'),
             marginTop: theme('spacing.16'),
             marginBottom: theme('spacing.4'),
           },
@@ -268,6 +291,7 @@ export default {
           },
           'tfoot td': {
             verticalAlign: 'top',
+
           },
           ':is(tbody, tfoot) td': {
             paddingTop: theme('spacing.2'),

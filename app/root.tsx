@@ -8,6 +8,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import "./styles/tailwind.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -16,10 +17,10 @@ export const links: Route.LinksFunction = () => [
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
   },
-  
+
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
   },
 
 ];
@@ -28,14 +29,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-MX">
       <head>
-      <link rel="icon" type="image/x-icon" href="/favicon.svg"/>
+        <link rel="icon" type="image/x-icon" href="/favicon.svg" />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
       <body>
-         <script 
+        <script
           src="https://js.supascribe.com/v1/loader/Cbl8lQ1thUb6mw9X235OikZVKsQ2.js"
           async
         ></script>
@@ -78,7 +79,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         {children}
-        
+
         <ScrollRestoration />
         <Scripts />
       </body>

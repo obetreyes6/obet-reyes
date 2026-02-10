@@ -1,21 +1,12 @@
-
+import { Outlet } from "react-router";
 import { Layout } from '~/components/Layout'
-import '~/styles/tailwind.css'
 
-
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function PagesLayout() {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
-          <div className="flex w-full">
-            <Layout>{children}</Layout>
-          </div>
-      </body>
-    </html>
+    <div className="flex w-full h-full min-h-screen bg-background">
+      <Layout>
+        <Outlet />
+      </Layout>
+    </div>
   )
 }

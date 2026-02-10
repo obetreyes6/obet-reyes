@@ -1,0 +1,139 @@
+---
+title: "Eficacia y Rendimiento de Algoritmos"
+date: "2024-11-18"
+description: "la notación Big O nos permite analizar, la eficiencia y el rendimiento de los algoritmos, pero no es como tal que vallamos a obtener segundos o milisegundos como respuesta al calcular la eficiencia"
+---
+
+imagina que una persona cercana a nosotros quiere ver un video que tenemos almacenado en nuestra laptop (esa persona vive a dos calles de nuestro hogar), el internet de la persona que desea ver el video es de 25 Mbps por segundo, mandarle el video por medio de una aplicación de transferencia de archivos seria más rápido que almacenar el video en una USB y llevarla directamente a su hogar si el video es de una duración corta digamos unos 5 minutos.
+
+pero imagina que el video que quiere ver dura aproximadamente 2 horas? eso serían más o menos 6 gb de almacenamiento (si el video es de alta calidad) y con la conexión del destinatario de 25 Mbps por segundo tardaría alrededor de 30 minutos? ahí si nos convendría mucho mas almacenar el video en una USB y entregársela personalmente.
+
+
+complejidad temporal y complejidad del espacio
+usando la notación big o podríamos describir la transferencia del video como:
+
+O(T): t es el tamaño del video, este podría ser de 200mb, un gb o varios, además el transporte por medio de una aplicación de transferencia de archivos tomaría el mismo tiempo ya que dependería del tamaño.
+
+O(1): por otro lado siempre tardaremos lo mismo en llegar a la casa de la persona que solicita el video independientemente del tamaño del video almacenado en la unidad USB.
+
+todo depende del caso si el tamaño del video es pequeño mandarlo a través de internet será más eficiente pero conforme el video va creciendo es mucho mejor entregarle el video personalmente por medio de una unidad de almacenamiento.
+
+
+## analizando el peor caso
+cuando se discute acerca de la complejidad temporal de un algoritmo raramente se toma en cuenta el mejor caso, me explico:
+
+al buscar un elemento en un array y este se encuentra en la primera posición generalmente no se toma en cuenta como un parámetro para medir la complejidad temporal ya que habrá elementos que se encuentren en la final o recta final del array a los cuales les tomara más tiempo ser encontrado y para medir la complejidad temporal se toma el peor caso.
+
+la complejidad temporal no es lo único que debe importar al momento de analizar un algoritmo, la cantidad de memoria o mejor conocida como espacio requerida por un algoritmo también es importante, son conceptos paralelos por ejemplo si dentro de un algoritmo necesitamos crear un array de un tamaño N este va requerir N complejidad de espacio pero si dentro de ese algoritmo en vez de crear un array necesitáramos crear un array de dos dimensiones el tamaño del array seria de nxn y tomaría la complejidad del tiempo o(n2).
+
+al analizar un algoritmo también se eliminan las constantes esto quiere decir que en el peor caso cuando un algoritmo tiene muchos pasos para analizar el caso se van tomando en cuenta solo los pasos que tienen mas complejidad temporal y de espacio por ejemplo:
+
+Imagina que tienes dos algoritmos A y B para resolver un mismo problema. Quieres analizar sus complejidades.
+
+- Algoritmo A realiza 5n + 10 operaciones.
+
+- Algoritmo B realiza 2n^2 + 3n + 1 operaciones.
+
+Si ignoramos los términos constantes y nos enfocamos en el término de mayor impacto en el crecimiento:
+
+- Algoritmo A después de "drop the constant": n
+
+- Algoritmo B después de "drop the constant": n^2
+
+Esto significa que, a medida que aumenta el tamaño de entrada (representado por "n"), el algoritmo A crecerá linealmente, mientras que el algoritmo B crecerá cuadráticamente.
+
+Entonces, incluso si en el caso específico el algoritmo A realiza más operaciones que el algoritmo B para cierto tamaño de entrada, en términos de la tasa de crecimiento, el algoritmo B crece más rápido a medida que aumenta "n".
+
+
+## tipos de complejidad temporal y espacial
+En la notación "Big O", los tipos de complejidad temporal se basan en cómo el tiempo de ejecución de un algoritmo aumenta en relación con el tamaño de entrada "n". Aquí están algunos de los tipos comunes de complejidad temporal en la notación "Big O":
+
+- O(1) - Tiempo constante: El tiempo de ejecución del a lgoritmo no cambia a medida que aumenta el tamaño de entrada. Esto significa que el algoritmo realiza una cantidad fija de operaciones, independientemente del tamaño de los datos, con el ejemplo del video lo podemos ver claramente, entregar personalmente el video en una unidad de almacenamiento USB siempre tomara el mismo tiempo.
+
+- O(log n) - Tiempo logarítmico: El tiempo de ejecución del algoritmo crece de manera logarítmica en función del tamaño de entrada. Algoritmos con esta complejidad se vuelven más eficientes a medida que aumenta el tamaño de entrada, en el caso del video podríamos comprimir el video esto generaría que el tamaño y el envió del video a través de internet tome entre un 40 y 80% menos de tiempo que enviar el video sin comprimir.
+
+- O(n) - Tiempo lineal: El tiempo de ejecución del algoritmo crece de manera lineal en función del tamaño de entrada. Esto significa que el algoritmo realiza una cantidad de operaciones proporcional al tamaño de los datos, con el ejemplo del video lo podemos ver claramente, enviar el video a través de internet tomaría el mismo tiempo ya que dependería del tamaño.
+
+- O(n log n) - Tiempo linealítmico: El tiempo de ejecución del algoritmo crece en una escala "n log n". Algoritmos con esta complejidad son comunes en algoritmos de ordenamiento y técnicas de divide y vencerás, Esta notación se utiliza para algoritmos cuyo tiempo de ejecución crece en proporción a "n log n", donde "n" es el tamaño de los datos de entrada. Un ejemplo común de esto es el algoritmo de ordenamiento rápido (Quicksort), donde se dividen y ordenan los datos en función de "n log n". La "n" se refiere al tamaño de los datos y el "log n" se refiere a cómo se dividen y procesan esos datos.
+
+- O(n^2) - Tiempo cuadrático: El tiempo de ejecución del algoritmo crece de manera cuadrática en función del tamaño de entrada. Esto significa que el algoritmo realiza una cantidad de operaciones proporcional al cuadrado del tamaño de los datos, con el ejemplo del video lo podemos ver claramente, enviar el video a través de internet tomaría el mismo tiempo ya que dependería del tamaño.
+
+- O(2n) - Tiempo exponencial: El tiempo de ejecución del algoritmo crece de manera exponencial en función del tamaño de entrada. Algoritmos con esta complejidad pueden volverse muy lentos rápidamente.
+
+Un ejemplo clásico es el problema de la "mochila 0-1", donde tienes una mochila con una capacidad limitada y varios objetos con diferentes valores y pesos. El objetivo es seleccionar los objetos para maximizar el valor total sin exceder la capacidad de la mochila.
+
+En este caso, en cada paso tienes dos opciones: puedes incluir un objeto en la mochila o no incluirlo. A medida que aumenta el número de objetos, el número de decisiones posibles se duplica con cada objeto adicional. Por ejemplo, si tienes 1 objeto, tienes 2 decisiones posibles (incluirlo o no). Si tienes 2 objetos, tienes 4 decisiones posibles (incluir el primero, no incluir el primero, incluir el segundo, no incluir el segundo), y así sucesivamente.
+
+- O(n^k) - Tiempo polinómico: El tiempo de ejecución del algoritmo crece en función de una potencia "k" del tamaño de entrada. Puede ser más lento que cuadrático si "k" es mayor que 2,
+
+Imagina que estás contando objetos en una caja. Si tienes "n" objetos en la caja y quieres contarlos uno por uno, eso sería como "O(n)", ya que el tiempo que lleva contar está directamente relacionado con la cantidad de objetos.
+
+Pero ahora, en lugar de contar uno por uno, imagina que tienes que examinar cada objeto en la caja y luego examinarlo nuevamente. Esto sería como "O(n^2)" porque estás haciendo dos operaciones (examinar) por cada objeto en la caja. Si tienes 3 objetos, tendrías que hacer 3 * 3 = 9 operaciones en total.
+
+
+- O(n!) - Tiempo factorial: El tiempo de ejecución del algoritmo crece factorial mente en función del tamaño de entrada. Esta es una de las complejidades más lentas y generalmente se evita.
+
+Supongamos que tienes que generar todas las permutaciones posibles de una lista de "n" elementos. Es decir, tienes que encontrar todas las formas en que puedes ordenar esos elementos. El número de permutaciones posibles crece de manera factorial, lo que significa que tendrás que realizar muchas operaciones incluso para tamaños de lista moderados.
+
+Por ejemplo, si tienes una lista con 3 elementos (A, B y C), las permutaciones posibles serían ABC, ACB, BAC, BCA, CAB y CBA. ¡En total, necesitarías realizar 3 * 2 * 1 = 6 operaciones para generar todas las permutaciones.
+
+
+
+## confusiones comunes.
+diferencia entre O(log n) y O(n log n)
+O (n log n) se refiere a algoritmos que tienen una etapa de ordenamiento primero y luego realizan una búsqueda o algún otro proceso, por el otro lado o (log n) se refiere solo a la búsqueda.
+
+- O(n log n) a menudo implica ordenar primero y luego realizar algún proceso adicional.
+
+- O(log n) es más comúnmente utilizado para explicar la eficiencia de algoritmos de búsqueda inteligentes en datos ordenados.
+
+como puedes ver en n log n tenemos que organizar las cartas antes
+
+### diferencia entre O(n^2) y O(n^k)
+En O(n^k), la constante "k" es un número mayor que 2 y representa el exponente al que se eleva "n". Por lo tanto, es diferente de "O(n^2)", que es solo un caso particular de "O(n^k)" cuando "k" es igual a 2, osea que O(n^k) se utiliza cuando su elevado no es dos.
+
+- O(n^2) implica un crecimiento cuadrático, donde el tiempo necesario crece proporcionalmente al cuadrado del tamaño de los datos.
+
+- O(n^k) implica un crecimiento polinomial, donde el tiempo necesario crece más rápido que linealmente, pero más lento que cuadráticamente a medida que "n" crece, con un exponente "k" mayor que 2.
+
+### diferencia O(n^2) y O(2n)
+La notación O(2n) indica una complejidad exponencial. Significa que el tiempo de ejecución o el uso de recursos del algoritmo crece de manera exponencial a medida que aumenta el tamaño de la entrada 'n'. En este caso, el exponente es 2, lo que implica que el tiempo de ejecución crece de manera considerablemente rápida. Por ejemplo, si duplicamos el valor de 'n', el tiempo de ejecución se cuadruplicará.
+
+Ejemplo: Algoritmos de recursión exponencial, como el cálculo de la serie de Fibonacci sin memorización. En cada paso recursivo, se generan dos llamadas recursivas, lo que lleva a un crecimiento exponencial en la cantidad total de operaciones realizadas.
+
+O(n^2):
+
+La notación O(n^2) se refiere a una complejidad cuadrática. Indica que el tiempo de ejecución o el uso de recursos del algoritmo crece en función del cuadrado del tamaño de la entrada 'n'. A medida que aumenta 'n', el tiempo de ejecución aumenta más lentamente que en una complejidad exponencial, pero sigue siendo bastante rápido.
+
+Ejemplo: Algoritmos de doble bucle anidado, como la selección o inserción de ordenación. En estos algoritmos, se realizan comparaciones y operaciones para cada par de elementos en la entrada, lo que resulta en una cantidad total de operaciones proporcional al cuadrado de 'n'.
+
+### diferencia entre O(2n) y O(!n).
+Imagina que estás en un restaurante y tienes un menú con 'n' platos diferentes para elegir. Quieres calcular cuántas combinaciones posibles de comidas podrías crear seleccionando algunos platos del menú. En cada paso, tienes dos opciones: incluir un plato específico o no incluirlo en tu pedido. Veamos cómo se relaciona esto con O(2n) y O(!n):
+
+O(2n):
+
+Supongamos que decides calcular cuántas combinaciones posibles de comidas podrías crear seleccionando o no seleccionando cada plato del menú. Para cada plato, tienes 2 opciones: elegirlo o no elegirlo. A medida que aumenta el número de platos en el menú, el número total de combinaciones posibles se duplica en cada paso. Entonces, para 'n' platos en el menú, tendrías 2^n combinaciones posibles.
+
+O(!n):
+
+Ahora, en lugar de simplemente elegir o no elegir cada plato, decides calcular cuántas formas posibles hay de ordenar todos los platos en tu pedido. En otras palabras, cuántas permutaciones posibles de los platos puedes hacer. A medida que aumenta el número de platos en el menú, el número total de permutaciones posibles crece factorial mente, ya que tienes que considerar todas las posibles órdenes de los platos.
+
+## Resumen:
+La diferencia clave aquí es que en el primer caso (O(2n)), estás tomando decisiones binarias sobre la inclusión de cada plato, lo que resulta en un crecimiento exponencial de posibilidades. En el segundo caso (O(!n)), estás calculando todas las formas posibles de ordenar los platos, lo que resulta en un crecimiento factorial de posibilidades.
+
+## tiempo de amortización
+El tiempo amortizado en el análisis de algoritmos se refiere al costo promedio de una serie de operaciones en un algoritmo en lugar de mirar solo una operación individual. Ayuda a distribuir los costos de operaciones costosas a lo largo de operaciones más baratas, lo que proporciona una visión más realista del rendimiento del algoritmo con el tiempo.
+
+Un ejemplo clásico de amortized time utilizando arreglos es la implementación de una estructura de datos dinámica como una lista dinámica (array list), donde el arreglo crece en tamaño a medida que se agregan elementos. Supongamos que estamos usando un arreglo con una estrategia de redimensionamiento cuando está lleno:
+
+### Operación de Agregar (Append):
+
+- Supongamos que el arreglo inicial tiene una capacidad de 4 elementos y cada vez que el arreglo se llena, se redimensiona al doble de su tamaño.
+
+- La primera vez que agregamos un elemento, no hay necesidad de redimensionar, por lo que el costo es O(1).
+
+- La segunda vez que agregamos un elemento, el arreglo se llena, por lo que se realiza una redimensionamiento que tiene un costo O(n) (donde "n" es el tamaño actual del arreglo).
+
+- Sin embargo, como esta operación de redimensionamiento ocurre después de agregar "n" elementos, el costo promedio por operación es amortizado a O(1/n), que es O(1) en promedio.
+
+En resumen, el tiempo de amortización en este ejemplo muestra cómo las operaciones costosas se distribuyen a lo largo de varias operaciones y se promedian para dar una idea más realista del costo promedio de cada operación en la estructura de datos.

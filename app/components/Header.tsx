@@ -10,7 +10,7 @@ import clsx from 'clsx'
 
 import { Container } from '~/components/Container'
 import avatarImage from '~/images/obet.jpg'
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -65,32 +65,31 @@ function MobileNavigation(
 ) {
   return (
     <Popover {...props}>
-      <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 ring-1 shadow-lg shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
+      <PopoverButton className="group flex items-center rounded-full bg-surface/90 px-4 py-2 text-sm font-medium text-secondary ring-1 ring-border shadow-sm backdrop-blur-sm transition-colors hover:text-foreground w-full">
         Menu
-        <ChevronDownIcon className="ml-3 h-auto w-2 stroke-zinc-500 group-hover:stroke-zinc-700 dark:group-hover:stroke-zinc-400" />
+        <ChevronDownIcon className="ml-3 h-auto w-2 stroke-secondary/70 group-hover:stroke-foreground" />
       </PopoverButton>
       <PopoverBackdrop
         transition
-        className="fixed inset-0 z-50 bg-zinc-800/40 backdrop-blur-sm duration-150 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in dark:bg-black/80"
+        className="fixed inset-0 z-50 bg-overlay/60 backdrop-blur-sm duration-150 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in"
       />
       <PopoverPanel
         focus
         transition
-        className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-white p-8 ring-1 ring-zinc-900/5 duration-150 data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in dark:bg-zinc-900 dark:ring-zinc-800"
+        className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-card p-8 text-foreground ring-1 ring-border shadow-lg duration-150 data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in"
       >
-        <div className="flex flex-row-reverse items-center justify-between">
+        <div className="flex flex-row-reverse items-center justify-between flex-1">
           <PopoverButton aria-label="Close menu" className="-m-1 p-1">
-            <CloseIcon className="h-6 w-6 text-zinc-500 dark:text-zinc-400" />
+            <CloseIcon className="h-6 w-6 text-muted-foreground" />
           </PopoverButton>
-          <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+          <h2 className="text-sm font-medium text-secondary">
             Menu
           </h2>
         </div>
         <nav className="mt-6">
-          <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-            <MobileNavItem href="/#about">Acerca de mi</MobileNavItem>
-            <MobileNavItem href="/#articles">Articulos</MobileNavItem>
-            <MobileNavItem href="/#projects">Proyectos</MobileNavItem>
+          <ul className="-my-2 divide-y divide-border text-base text-foreground">
+            <MobileNavItem href="/">Articulos</MobileNavItem>
+            <MobileNavItem href="/contact">Contacto</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -113,15 +112,15 @@ function NavItem({
       <Link
         to={href}
         className={clsx(
-          'relative block px-3 py-2 transition',
+          'relative block px-3 py-2 text-sm font-medium uppercase tracking-[0.18em] transition',
           isActive
-            ? 'text-teal-500 dark:text-teal-400'
-            : 'hover:text-teal-500 dark:hover:text-teal-400',
+            ? 'text-foreground'
+            : 'text-secondary hover:text-foreground',
         )}
       >
         {children}
         {isActive && (
-          <span className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0" />
+          <span className="absolute inset-x-1 -bottom-px h-px rounded-full bg-accent" />
         )}
       </Link>
     </li>
@@ -131,11 +130,10 @@ function NavItem({
 function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
   return (
     <nav {...props}>
-      <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 ring-1 shadow-lg shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/#about">Acerca de mi</NavItem>
-        <NavItem href="/#articles">Articulos</NavItem>
-        <NavItem href="/#projects">Proyectos</NavItem>
-      
+      <ul className="flex rounded-full bg-surface/90 px-4 py-1 ring-1 ring-border shadow-sm backdrop-blur-sm">
+        <NavItem href="/">Articulos</NavItem>
+        <NavItem href="/contact">Contacto</NavItem>
+
       </ul>
     </nav>
   )
@@ -157,7 +155,7 @@ function AvatarContainer({
     <div
       className={clsx(
         className,
-        'h-10 w-10 rounded-full bg-white/90 p-0.5 ring-1 shadow-lg shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10',
+        'h-11 w-11 rounded-full bg-surface/90 p-0.5 ring-1 ring-border shadow-sm backdrop-blur-sm',
       )}
       {...props}
     />
@@ -182,7 +180,7 @@ function Avatar({
         alt=""
         sizes={large ? '4rem' : '2.25rem'}
         className={clsx(
-          'rounded-full bg-zinc-100 object-cover dark:bg-zinc-800',
+          'rounded-full bg-surface-muted object-cover',
           large ? 'h-16 w-16' : 'h-9 w-9',
         )}
       />
@@ -194,8 +192,8 @@ export function Header() {
   const location = useLocation();
   let isHomePage = location.pathname === '/'
 
-  let headerRef = useRef<React.ElementRef<'div'>>(null)
-  let avatarRef = useRef<React.ElementRef<'div'>>(null)
+  let headerRef = useRef<React.ComponentRef<'div'>>(null)
+  let avatarRef = useRef<React.ComponentRef<'div'>>(null)
   let isInitial = useRef(true)
 
   useEffect(() => {
@@ -301,7 +299,7 @@ export function Header() {
   return (
     <>
       <header
-        className="pointer-events-none relative z-50 flex flex-none flex-col"
+        className="pointer-events-none relative z-50 flex flex-none flex-col  "
         style={{
           height: 'var(--header-height)',
           marginBottom: 'var(--header-mb)',
@@ -336,7 +334,7 @@ export function Header() {
                     }}
                   />
                   <Avatar
-                  to={"/"}
+                    to={"/"}
                     large
                     className="block h-16 w-16 origin-left"
                     style={{ transform: 'var(--avatar-image-transform)' }}
@@ -364,14 +362,22 @@ export function Header() {
             <div className="relative flex gap-4">
               <div className="flex flex-1">
                 {!isHomePage && (
-                  <AvatarContainer>
-                    <Avatar to={"/"} />
-                  </AvatarContainer>
+                  <div className="pointer-events-auto flex items-center gap-3">
+                    <AvatarContainer>
+                      <Avatar to={"/"} />
+                    </AvatarContainer>
+                    <Link
+                      to="/"
+                      className="hidden text-sm font-semibold uppercase tracking-[0.24em] text-foreground xl:block"
+                    >
+                      Obet Reyes
+                    </Link>
+                  </div>
                 )}
               </div>
-              <div className="flex flex-1 justify-end md:justify-center">
-                <MobileNavigation className="pointer-events-auto lg:hidden" />
-                <DesktopNavigation className="pointer-events-auto hidden lg:block" />
+              <div className="flex flex-1 justify-end md:justify-center ">
+                <MobileNavigation className="pointer-events-auto md:hidden" />
+                <DesktopNavigation className="pointer-events-auto hidden md:block" />
               </div>
               <div className="flex justify-end md:flex-1">
                 {/* Theme toggle removed */}
@@ -386,7 +392,6 @@ export function Header() {
           style={{ height: 'var(--content-offset)' }}
         />
       )}
-      <Outlet/>
     </>
   )
 }

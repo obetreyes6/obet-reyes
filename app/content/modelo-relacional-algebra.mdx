@@ -1,0 +1,214 @@
+---
+title: "modelo relacional y algebra en bases de datos "
+date: "2023-08-02"
+description: "las bases de datos quizas son la pieza de software mas usadas solo por detras de los sistemas operativos, considero que entender bien su entorno es crucial para desarollar software eficiente y escalable"
+---
+
+generalmente confundimos bases de datos con sistemas de administracion de bases de datos, la base de datos como tal son datos organizados que reflejan aspectos de la vida real por ejemplo medicos en un hospital o inventario de una tienda.
+
+un sistema de administracion de bases de datos nos permite  analizar y almacenar informacion en una base de datos,  este esta diseñado para permitir , la creacion, consulta, actualizacion y administracion de estas. estos sistemas permiten ello gracias a que cuenta con un modelo de datos, Un modelo de datos es un conjunto de herramientas y reglas que sirven para estructurar y definir cómo se organiza la información dentro de una base de datos. existen varios modelos por ejemplo relacional, noSQL y vectorizados
+
+el schema por otro lado es descripicion de una coleccion de datos en un  modelo de datos define la estructura de los datos, osea como estos van a ser key value, graph, documentos, vectores entre otros:
+
+#### ejemplos de modelos de sistemas de administracion de bases de datos
+un ejemplo del modelo relacional podria ser el siguiente: ana va a una tienda y va a comprar el empleado usa un sistema que por debajo la base de datos tiene la siguiente estructura, queda registrado que ana es la cliente numero 420 y la compra 505
+
+```
+# Imagina que tenemos dos listas (tablas) que se conectan por un ID
+clientes = [{"id": 420, "nombre": "Ana"}]
+compra = [{"id_compra": 505, "cliente_id": 420, "producto": "Laptop"}]
+
+```
+
+ejemplo de key value son los casilleros hay una llave para cada casillero perteneciente a persona
+
+```
+# Solo hay una llave única para llegar a un dato
+casilleros = {
+    "casillero_10": "Maleta de Juan",
+    "casillero_22": "Raqueta de Ana"
+}
+
+# Vas directo al grano
+print(casilleros["casillero_10"])
+```
+
+en las noSQL se suele almacer la informacion adentro de un solo documento facebook usa noSQL para mostrar datos de nuevos posts , seria muy costoso usar un modelo relacional porque tendrias que llamar a diferentes estructuras 
+
+```
+# Nuestro documento guardado en el servidor
+post_en_servidor = {
+    "id": "post_123",
+    "contenido": "¡Mira mi gato!",
+    "likes": 100
+}
+
+# Simulación de una actualización parcial (en lugar de copiar todo)
+def actualizar_solo_likes(id_post, cantidad):
+    # En una base de datos real, esto no lee todo el documento,
+    # va directo a la "dirección de memoria" del campo 'likes'.
+    post_en_servidor["likes"] += cantidad
+    print(f"Campo 'likes' actualizado a: {post_en_servidor['likes']}")
+
+# El usuario pulsa el botón de corazón
+actualizar_solo_likes("post_123", 1)
+```
+
+en las de grafos lo más importante son las relaciones.por ejemplo facebook lo usa para recomendaciones de amistad  o personas que quizas conozcas 
+
+```
+
+grafo_social = {
+    "nodos": {
+        "user_1": {"nombre": "Luis", "tipo": "Persona"},
+        "user_2": {"nombre": "Ana", "tipo": "Persona"},
+        "item_101": {"nombre": "Rock", "tipo": "Interés"}
+    },
+    "relaciones": [
+        {"de": "user_1", "hacia": "item_101", "tipo": "LE_GUSTA"},
+        {"de": "user_1", "hacia": "user_2", "tipo": "AMIGO_DE"}
+    ]
+}
+
+# Consulta rápida: ¿Qué le gusta a los amigos de Ana?
+# El sistema salta de Ana -> Luis -> Rock.
+```
+
+por otro lado en los sistemas vectorizados no almacenan palabras , convierten a numeros que  representan su significado 
+
+```
+# Los datos se guardan como coordenadas en un espacio matemático
+# [Fuerza, Ternura, Tamaño] (Simplificado)
+vectores_animales = {
+    "Gato":  [0.1, 0.9, 0.2],
+    "Tigre": [0.9, 0.3, 0.8],
+    "Perro": [0.2, 0.8, 0.4]
+}
+
+def buscar_similitud(busqueda):
+    # Si buscas algo como [0.15, 0.85, 0.25]
+    # El sistema calcula la distancia matemática.
+    # Dirá: "El Gato es el más cercano a tu búsqueda".
+    pass
+```
+
+
+### el pasado de los sistemas de bases  de datos 
+
+antes era muy dificil mantener los sitemas porque era dificil separar las capas logicas y fisicas digamos que los programadores tenian que pensar como iban a diseñar las consultas y como se iba a guardar el archivo en el disco, por ejemplo en  texto, en una lista, en un hashmap, se tenia que diseñar muy bien pensando a futuro porque cambiar estructura era lento y caro, por ejemplo esto aun los vemos en tiendas fisicas digamos de ropa si mañana decides cambiar un estante a un lugar abajo  tendira que quitar todo y cambiarlo al otro lugar en software ahora funciona diferente porque ahora llevandolo al  medio digital tu solo cambias la ropa digital de lugar gracias a los modelos de datos 
+
+### modelo relacional
+ted codd trabajaba en ibm en los años 60s y se dio cuenta que los programadores tenias que reescribir los sistemas de administracion de bases de datos cada vez que  queiran hacer un cambio, el propuso el modelo relacional para cambiar esto y propuso tres ideas:
+- almacenar los datos en relaciones
+- el almacenamiento fisico se dejaba a la implementacion del sistema de administracion
+- acceder a los datos por medio de un lenguaje de alto nivel
+
+tambien propuso los conceptos, de estructura que se refiere a la definicion del contenido, el contenido deberia seguir cierta estructura definida por el modelo relacional., a la integridad para estar seguro que el contenido en estos sistemas cumpla ciertas restrincciones. y a la manipulacion asegurar que tengan interfaces programables para acceder y modificar las bases de datos.
+
+gracias a esos conceptos e ideas podiamos llegar la Independencia de datos, si separamos la implementacion del sistema o aplicacion de la representacion de los datos en el bajo nivel solo nos tendriamos que preocupar de la logica applicativa y no  de construir  un propio modelado de datos
+
+El modelo relacional también define otros elementos fundamentales:
+Una relación es un conjunto desordenado de atributos que representan entidades (por ejemplo empleado y tienda). Como no llevan un orden específico, el sistema administrador de la base de datos  puede guardarlos como mejor le convenga para optimizar el rendimiento. En una relación, sí es posible encontrar elementos repetidos o duplicados.
+Una tupla o registro (por ejemplos datos de  especificos pertenecientes a algo o alguien) es el conjunto de valores de los atributos (lo que conocemos como su dominio) dentro de la relación. Antes, los valores tenían que ser "atómicos" (simples o únicos), pero hoy en día ya pueden incluir listas o estructuras de datos anidadas. Además, cualquier atributo puede marcarse con el valor especial NULL, que indica que, en esa tupla específica, el dato no está definido.
+
+Cuando una relación tiene  atributos, se le llama tabla. 
+La llave primaria (primary key) sirve para identificar de forma única a un solo registro (en la tabla. Algunos sistemas crean una llave interna automáticamente si tú no la defines. Muchos sistemas actuales permiten generar llaves automáticas (para que el programador no tenga que incrementarlas manualmente), aunque para algunos sistemas sigue siendo obligatorio definir una.
+Una llave foránea (foreign key) indica que un atributo de una tabla está conectado con un registro de otra. Por lo general, esta llave foránea "apunta" o coincide con la llave primaria de la otra tabla.
+Finalmente, una restricción (constraint) es una regla que el usuario define y que la base de datos debe cumplir siempre, en todo momento. Las restricciones más comunes son las de "llave única"  y las "referenciales" (como las llaves foráneas).
+
+### 
+
+hay dos formas de obtener informacion por medio de los sistemas de administracion de bases de datos de manera procedural. que significa hacer una consulta paso a paso para obtener un resultado por ejemplo los procedimientos almacendados son esto aunque se usa SQL  la logica es procedural proque se usan instrucciones para resolver un problema, osea primero haras este paso luego este y asi. 
+
+en  la declarativa en este tipo de consulta solo se dice que informacion se necesita sin importar como encontrarla, ese es el estilo que usa SQL por ejemplo se escribe  por ejemplo: simplemente escribimos SELECT COUNT(*) FROM artista para saber cuántos registros hay.
+
+### algebra relacional   
+algebra es un sistema matematico constituido por
+Operandos: objetos (valores o variables) del sistema, a partir de los
+cuales se pueden construir nuevos objetos.
+Operadores: sımbolos del sistema, que producen (denotan o identifican) nuevos objetos a partir de otros
+
+el algebra relacional es como se define  un sistema de bases de datos relacional. No es solo un conjunto de operadores; es un modelo matemático con reglas precisas que permite razonar sobre correctitud, equivalencia y optimización de consultas, cada operador toma una o mas relaciones como entradas o inputs y da como salida / resultado una nueva relacion, para escribir consultas podemos encadenar o hacer una secuencia de los operadores juntos para crear operaciones complejas 
+Las operaciones del algebra relacional fueron definidas por ted Codd en 1970 con el objetivo crear un modelo matemático formal, simple y completo para consultar datos almacenados en tablas, independientemente de su implementación física.
+
+Codd se apoyo principalmente en:
+- Teoría de conjuntos: unión, intersección y diferencia
+- Logica de predicados: seleccion mediante condiciones
+- Producto cartesiano: combinacion de conjuntos
+El criterio para definir estas operaciones fue que:
+- Todas operaran sobre relaciones
+- Todas devolvieran relaciones (propiedad de cierre)
+- Pudieran componerse entre sí
+- Fueran suficientes para expresar cualquier consulta
+Con este conjunto mínimo se logra la completitud relacional, es decir, la capacidad de expresar cualquier consulta relacional válida sin ambigüedades.
+
+El algebra relacional no es una lista arbitraria de operadores, sino un sistema matemático cuidadosamente diseñado, con esto nos damos cuenta que   el algebra relacional permite reordenar operaciones sin cambiar el resultado, lo que es clave para la optimización.
+muchas operaciones que usamos hoy no estaban en el algebra relacional original, sino que surgieron como extensiones prácticas.
+Ejemplos:
+- Join: una abreviacion formal de producto cartesiano + seleccion
+- Agregaciones y agrupamiento ( GROUP BY, COUNT, SUM)
+- Outer joins
+- window functions
+Estas extensiones existen porque hacen las consultas:
+- Más expresivas
+- Más legibles
+- Más eficientes de ejecutar
+Mientras una nueva operación pueda expresarse o descomponerse usando las operaciones básicas, no rompe el modelo relacional.
+
+
+### operaciones del algebra relacional y su equivalente en SQL
+#### Selección (σ)
+Filtra filas según una condición, sin modificar el esquema.
+algebra relacional
+```σ a_id = 'a2' (R)
+```
+SQL
+```SELECT * FROM R WHERE a_id = 'a2';
+```
+#### Proyección (π)
+Selecciona columnas específicas y elimina duplicados.
+algebra relacional
+```π a_id, b_id (R)
+```
+SQL
+```SELECT DISTINCT a_id, b_id FROM R;
+```
+#### Unión (∪)
+Devuelve las filas que aparecen en al menos una de las dos relaciones.
+Ambas deben tener el mismo esquema.
+Álgebra relacional
+```R ∪ S
+```
+SQL
+```SELECT * FROM R
+UNION
+SELECT * FROM S;
+```
+#### Intersección (∩)
+Devuelve las filas comunes a ambas relaciones.
+Álgebra relacional
+```R ∩ S
+```
+SQL
+```SELECT * FROM R
+INTERSECT
+SELECT * FROM S;
+```
+#### Diferencia (−)
+Devuelve las filas que están en R pero no en S.
+Álgebra relacional
+```R − S
+```
+SQL
+```SELECT * FROM R
+EXCEPT
+SELECT * FROM S;
+```
+#### Producto cartesiano (×)
+Combina todas las filas de R con todas las filas de S.
+Álgebra relacional
+```R × S
+```
+SQL
+```SELECT * FROM R CROSS JOIN S;
+```

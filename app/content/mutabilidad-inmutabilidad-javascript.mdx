@@ -1,0 +1,43 @@
+---
+title: "Mutabilidad e Inmutabilidad en JavaScript"
+date: "2023-10-04"
+description: "la mutabilidad se define como los tipos de datos a los que se pueden acceder y cambiar en la memoria por otor lado la inmutabilidad es el dato el cual no puede ser cambiado despues de almacenarlo pero aun puede ser accedido"
+---
+## tipos de datos
+Los tipos de datos se categorizan en tipos primitivos y de referencia.
+
+los tipos primitivos: estos tipos de datos son bastante simples y a veces se consideran el nivel más básico de implementación de un lenguaje de programación. No son objetos y no tienen métodos. pero entonces porque los strings estan catalogados como tipo primitivo si tienen metodos? JavaScript convierte los strings en objetos , lo que permite utilizar los métodos de los objetos.
+
+Cuando declaras un tipo de dato primitivo en JavaScript, se almacena en un stack. Una stack es una estructura de datos simple que la computadora utiliza para almacenar y recuperar datos rápidamente de formato LIFO (el ultimo en la linea el primero que sale, como en una pila de servilletas, la ultima es que esta hasta abajo).
+
+Un tipo de dato primitivo en la pila se identifica por el nombre de variable que utilizaste para la declaración en tu programa. Con cada tipo de dato primitivo que creas, se agrega datos al stack
+
+Para implementar esto, supongamos que declaramos una variable, numUno, y le damos un valor de 50. Luego creamos otra variable, numDos, y le asignamos el mismo valor de 50. Así que ambas variables tienen el mismo valor.
+
+Lo que sucede en el stack es que la computadora crea espacio para numUno y almacena su valor asignado en el stack. Cuando se crea numDos, la computadora crea nuevamente espacio y almacena 50 en el stack. No importa que ambas variables tengan asignado el mismo valor.
+
+las variables estan encapsuladas no comparten nada mas que el mismo valor ya que si modificamos una de ellas no nos afectara
+
+**los tipos referenciales:** a diferencia de los tipos de datos primitivos, son dinámicos en naturaleza. Es decir, no tienen un tamaño fijo.
+
+La mayoría de ellos se consideran objetos y, por lo tanto, tienen métodos. Ejemplos de tales tipos de datos incluyen arrays, funciones, colecciones y todos los demás tipos de objetos.
+
+La diferencia entre ambos tipos surge cuando la computadora tiene que almacenar un tipo de dato referencial. Cuando creas una variable y le asignas un valor que es un tipo de dato referencial, la computadora no almacena directamente ese tipo de dato en esa variable (como es el caso de los tipos primitivos).
+
+Lo que has asignado a esa variable es un puntero que apunta a la ubicación de ese tipo de dato en la memoria. como se puede ver en la siguiente imagen
+
+los datos de un tipo de dato referencial se almacenan en el heap y no el stack, a diferencia de un stack el heap no tiene un tamaño predefinido por el sistema operativo y la arquitectura de la computadora, el tamaño es flexible y el espacio en memoria en uso por parte de los datos referenciales no se libera hasta que el programa finaliza o la referencia es eliminada, por su naturaleza el heap tambien es mas lento al momento de asignar memoria o de liberar esta.
+
+otra diferencia entre el heap y el stack es que el stack es generado y administrado por el sistema operativo en contraste con lenguajes de de tipado estatico como c o c++ es crucial el manejo del heap ya que una mala administracion por parte del programador puede generar memory leaks o uso inecificente de recursos.
+
+
+
+## y porque necesito saber de los tipos de datos, el heap y stack para la inmutabilidad y mutabilidad?
+
+Es cierto que los tipos mutables parecen más poderosos que los tipos inmutables a primera vista.
+
+La respuesta es que los tipos inmutables son más seguros contra errores, más fáciles de entender y más preparados para el cambio. La mutabilidad hace que sea más difícil entender qué está haciendo tu programa , tambien al trabajar con programacion multi hilo trabajar con objetos inmutables es mucho mas facil que con mutables ya que no necesitan ser sincronizados, por otro lado una ventaja de la mutabilidad es que si usamos referencias inmutables al asignar muchos y con contenido muy pequeño en lugar de modificar los que ya tienes puede tener un impacto en el rendimiento.
+
+Por lo general, la complejidad tanto del asignador de memoria como del recolector de basura depende del número de objetos en el montículo.
+
+
